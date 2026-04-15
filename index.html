@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="REGENERA - auksciausio lygio sveikatingumo ir regeneracijos proceduros.">
+    <title>VIP Regeneracija | Auksciausio lygio sveikatingumas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <style>
+        :root { --bg-dark: #050a12; --bg-accent: #0a1424; --gold: #c5a059; --gold-hover: #e2c07d; --text-light: #e0e0e0; --text-muted: #a0a0a0; --border: rgba(197, 160, 89, 0.3); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: "Montserrat", sans-serif; background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3 { font-family: "Playfair Display", serif; letter-spacing: 1px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .skip-link { position: absolute; left: -1000px; top: 0; background: var(--gold); color: #000; padding: 10px 14px; z-index: 999; }
+        .skip-link:focus { left: 10px; top: 10px; }
+        .site-nav { position: absolute; top: 0; width: 100%; z-index: 100; padding: 22px 0; border-bottom: 1px solid var(--border); }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+        .logo { font-family: "Playfair Display", serif; font-size: 1.8rem; color: var(--gold); text-decoration: none; font-weight: 700; letter-spacing: 3px; }
+        .nav-links { display: flex; align-items: center; }
+        .nav-links a { color: var(--text-light); text-decoration: none; margin-left: 30px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a:focus-visible { color: var(--gold); }
+        .menu-toggle { display: none; border: 1px solid var(--border); background: transparent; color: var(--text-light); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; padding: 8px 12px; cursor: pointer; }
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; text-align: center; }
+        .video-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; filter: brightness(35%); }
+        .video-placeholder { position: absolute; inset: 0; background: radial-gradient(circle, #0a1424 0%, #050a12 100%); z-index: -2; }
+        .hero-content h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin-bottom: 20px; color: var(--text-light); text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); }
+        .hero-content p { font-size: 1.05rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 40px; }
+        .gold-btn { display: inline-block; padding: 15px 40px; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s ease; background: transparent; cursor: pointer; font-family: "Montserrat", sans-serif; font-size: 0.9rem; }
+        .gold-btn:hover, .gold-btn:focus-visible { background: var(--gold); color: var(--bg-dark); box-shadow: 0 0 25px rgba(197, 160, 89, 0.4); }
+        .section-title { text-align: center; padding: 100px 0 50px; }
+        .section-title h2 { font-size: 2.8rem; color: var(--gold); margin-bottom: 10px; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 280px; gap: 20px; padding-bottom: 100px; }
+        .gallery-item { position: relative; overflow: hidden; border: 1px solid var(--border); cursor: pointer; background-color: var(--bg-accent); display: flex; align-items: center; justify-content: center; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: contain; transition: transform 1.2s cubic-bezier(0.25, 0.45, 0.45, 0.95); filter: contrast(1.1) brightness(0.7); display: block; }
+        .gallery-item:hover img { transform: scale(1.03); filter: contrast(1.1) brightness(1); }
+        .gallery-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px; background: linear-gradient(transparent, rgba(5, 10, 18, 0.95)); opacity: 0; transform: translateY(10px); transition: all 0.4s ease; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; transform: translateY(0); }
+        .gallery-overlay h3 { color: var(--gold); font-size: 1.4rem; }
+        .item-1 { grid-column: span 8; grid-row: span 2; } .item-2 { grid-column: span 4; grid-row: span 1; } .item-3 { grid-column: span 4; grid-row: span 1; } .item-4 { grid-column: span 6; grid-row: span 1; } .item-5 { grid-column: span 6; grid-row: span 1; }
+        .about-section { padding-bottom: 80px; }
+        .about-text { max-width: 800px; margin: 0 auto; color: var(--text-muted); text-align: center; font-size: 1.1rem; }
+        .audio-section { padding-bottom: 100px; } .audio-top { padding-top: 130px; }
+        .audio-player-wrap { max-width: 780px; margin: 30px auto 0; padding: 20px; border: 1px solid var(--border); background: linear-gradient(135deg, rgba(10, 20, 36, 0.95), rgba(5, 10, 18, 0.95)); }
+        .audio-player-wrap audio { width: 100%; }
+        .booking-section { background-color: var(--bg-accent); padding: 120px 0; border-top: 1px solid var(--border); }
+        .booking-flex { display: flex; align-items: center; gap: 80px; flex-wrap: wrap; }
+        .booking-text { flex: 1; min-width: 320px; }
+        .booking-text h2 { font-size: 3.2rem; margin-bottom: 30px; line-height: 1.1; }
+        .booking-description { color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem; }
+        .quote { color: var(--gold); font-family: "Playfair Display", serif; font-size: 1.5rem; font-style: italic; border-left: 2px solid var(--gold); padding-left: 20px; }
+        .booking-form { flex: 1; min-width: 320px; background: var(--bg-dark); padding: 50px; border: 1px solid var(--border); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 10px; color: var(--gold); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; }
+        .form-group input, .form-group select { width: 100%; padding: 15px; background: #0d1a2d; border: 1px solid var(--border); color: #fff; font-family: "Montserrat", sans-serif; outline: none; transition: all 0.3s; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--gold); background: #12233d; }
+        .form-submit { width: 100%; margin-top: 15px; }
+        .form-message { margin-top: 14px; min-height: 24px; color: var(--gold); font-size: 0.95rem; }
+        footer { padding: 80px 0; text-align: center; background: var(--bg-dark); }
+        .footer-logo { font-family: "Playfair Display", serif; font-size: 2.5rem; color: var(--gold); margin-bottom: 30px; display: inline-block; text-decoration: none; letter-spacing: 5px; }
+        .copyright { color: var(--text-muted); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; }
+        .social-links { margin-top: 30px; }
+        .social-links a { color: var(--gold); text-decoration: none; margin: 0 15px; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; }
+        @media (max-width: 900px) {
+            .gallery-grid { grid-template-columns: repeat(1, 1fr); grid-auto-rows: 360px; }
+            .item-1, .item-2, .item-3, .item-4, .item-5 { grid-column: span 1; grid-row: span 1; }
+            .menu-toggle { display: inline-block; }
+            .nav-links { display: none; position: absolute; top: 72px; right: 20px; background: rgba(5, 10, 18, 0.95); border: 1px solid var(--border); padding: 14px 18px; flex-direction: column; align-items: flex-start; min-width: 180px; }
+            .nav-links.open { display: flex; }
+            .nav-links a { margin: 8px 0; }
+            .booking-text h2 { font-size: 2.4rem; }
+            .booking-form { padding: 30px; }
+            .hero-content h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Pereiti prie turinio</a>
+
+    <header>
+        <nav class="site-nav" aria-label="Pagrindine navigacija">
+            <div class="container nav-inner">
+                <a href="#" class="logo" aria-label="REGENERA pradinis puslapis">REGENERA</a>
+                <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">
+                    Meniu
+                </button>
+                <div class="nav-links" id="nav-links">
+                    <a href="#audio-antraste">Audio</a>
+                    <a href="#proceduros">Proceduros</a>
+                    <a href="#apie">Apie mus</a>
+                    <a href="#registracija">Registracija</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section class="audio-section audio-top" aria-labelledby="audio-antraste">
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="audio-antraste">Balso pristatymas</h2>
+                </div>
+                <p class="about-text">
+                    Paklausykite trumpo garso iraso apie musu sveikatingumo filosofija.
+                </p>
+                <div class="audio-player-wrap">
+                    <audio controls preload="metadata" aria-label="REGENERA balso pristatymas">
+                        <source src="ElevenLabs_2026-04-15T07_24_25_Alistair%20%E2%80%93%20Clear,%20Neutral%20and%20Informative_pvc_sp100_s50_sb75_v3.mp3" type="audio/mpeg">
+                        Jus narykle nepalaiko audio grotuvo.
+                    </audio>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero" aria-label="Pagrindine sekcija su video fonu">
+            <video class="video-background" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1544126592-807daa2b565b?auto=format&fit=crop&q=80&w=1600">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-beautiful-young-woman-relaxing-in-a-spa-34444-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-placeholder"></div>
+
+            <div class="hero-content container">
+                <p>Privati ramybes oaze</p>
+                <h1>Auksciausio lygio regeneracija</h1>
+                <a href="#registracija" class="gold-btn">Rezervuoti laika</a>
+            </div>
+        </section>
+
+        <section class="container" id="proceduros" aria-labelledby="proceduru-antraste">
+            <div class="section-title">
+                <h2 id="proceduru-antraste">Isskirtines proceduros</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <article class="gallery-item item-1">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Prabangus SPA baseinas">
+                    <div class="gallery-overlay"><h3>Hidroterapijos baseinas</h3></div>
+                </article>
+                <article class="gallery-item item-2">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Masazo terapija">
+                    <div class="gallery-overlay"><h3>Gilioji relaksacija</h3></div>
+                </article>
+                <article class="gallery-item item-3">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="SPA ritualai">
+                    <div class="gallery-overlay"><h3>Aromaterapija</h3></div>
+                </article>
+                <article class="gallery-item item-4">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1512290923902-8a9f81dc2069?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Veido prieziura">
+                    <div class="gallery-overlay"><h3>VIP veido terapija</h3></div>
+                </article>
+                <article class="gallery-item item-5">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1531853121101-da94c0dbf682?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Sauna interjeras">
+                    <div class="gallery-overlay"><h3>Auksine sauna</h3></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-section container" id="apie" aria-labelledby="apie-antraste">
+            <div class="section-title">
+                <h2 id="apie-antraste">Apie mus</h2>
+            </div>
+            <p class="about-text">
+                REGENERA yra privatus sveikatingumo centras, kuriame modernios regeneracijos praktikos susijungia su ramybe, prabanga ir asmeniniu demesiu kiekvienam klientui.
+            </p>
+        </section>
+
+        <section class="booking-section" id="registracija" aria-labelledby="registracijos-antraste">
+            <div class="container">
+                <div class="booking-flex">
+                    <div class="booking-text">
+                        <h2 id="registracijos-antraste">Pradekite savo transformacija</h2>
+                        <p class="booking-description">
+                            Kiekvienas vizitas yra individualiai planuojamas kurinys. Mes pasirupinsime, kad jusu kelione i geresne savijauta butu nepriekaistinga.
+                        </p>
+                        <blockquote class="quote">
+                            Sveikata yra didziausia prabanga, kuria galite sau leisti.
+                        </blockquote>
+                    </div>
+
+                    <div class="booking-form">
+                        <form id="booking-form" novalidate>
+                            <div class="form-group">
+                                <label for="full-name">Vardas Pavarde</label>
+                                <input id="full-name" name="fullName" type="text" placeholder="pvz. Jonas Jonaitis" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">El. Pastas</label>
+                                <input id="email" name="email" type="email" placeholder="jonas@pavyzdys.lt" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Pasirinkite paslauga</label>
+                                <select id="service" name="service" required>
+                                    <option value="">Pasirinkite</option>
+                                    <option>Pilno kuno regeneracija</option>
+                                    <option>Detox programa</option>
+                                    <option>Anti-stress masazas</option>
+                                    <option>Estetine medicina</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="gold-btn form-submit">Pateikti uzklausa</button>
+                            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+                            <noscript>
+                                Formos issiuntimui reikalingas JavaScript.
+                            </noscript>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <a href="#" class="footer-logo">REGENERA</a>
+            <p class="copyright">© 2026 REGENERA PRIVATE CLINIC. Visos teises saugomos.</p>
+            <div class="social-links">
+                <a href="#" aria-label="REGENERA Instagram">Instagram</a>
+                <a href="#" aria-label="REGENERA LinkedIn">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script defer>
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener("click", () => {
+                const isOpen = navLinks.classList.toggle("open");
+                menuToggle.setAttribute("aria-expanded", String(isOpen));
+            });
+
+            navLinks.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", () => {
+                    navLinks.classList.remove("open");
+                    menuToggle.setAttribute("aria-expanded", "false");
+                });
+            });
+
+            document.addEventListener("click", (event) => {
+                const target = event.target;
+                if (!(target instanceof Element)) return;
+                if (!navLinks.contains(target) && !menuToggle.contains(target)) {
+                    navLinks.classList.remove("open");
+                    menuToggle.setAttribute("aria-expanded", "false");
+                }
+            });
+        }
+
+        const bookingForm = document.getElementById("booking-form");
+        const formMessage = document.getElementById("form-message");
+
+        if (bookingForm && formMessage) {
+            bookingForm.addEventListener("submit", (event) => {
+                event.preventDefault();
+                if (!bookingForm.checkValidity()) {
+                    formMessage.textContent = "Patikrinkite laukus ir bandykite dar karta.";
+                    return;
+                }
+
+                const data = new FormData(bookingForm);
+                const fullName = String(data.get("fullName") || "").trim();
+                const email = String(data.get("email") || "").trim();
+                const service = String(data.get("service") || "").trim();
+
+                if (!fullName || !email || !service) {
+                    formMessage.textContent = "Uzpildykite visus laukus.";
+                    return;
+                }
+
+                formMessage.textContent = "Dekojame! Susisieksime su jumis artimiausiu metu.";
+                bookingForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>
